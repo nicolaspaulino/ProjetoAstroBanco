@@ -1,0 +1,52 @@
+<form action="/Estrela/add" method="post">
+
+<fieldset> <legend>Estrela:</legend>
+
+<label for="nome">nome:</label>
+<input type="text" name="nome" placeholder="Insira o nome: ">
+
+<br><br>
+<label for="tamanho">tamanho(km):</label>
+<input type="text" name="tamanho" placeholder="Insira o tamanho: ">
+
+<br><br>
+<label for="idade">idade(anos):</label>
+<input type="text" name="idade" placeholder="Insira a idade: ">
+
+<br><br>
+<label for="massa">massa(kg):</label>
+<input type="text" name="massa" placeholder="Insira a massa: ">
+
+<br><br>
+<label for="temperatura">temperatura(K):</label>
+<input type="text" name="temperatura" placeholder="Insira o temperatura:">
+
+<br><br>
+<label for="luminosidade">luminosidade(L☉):</label>
+<input type="text" name="luminosidade" placeholder="Insira a luminosidade: ">
+
+<br><br>
+<label for="Tipo_id">Tipo:</label>
+<select name="Tipo_id">
+      {{#each tipos}}
+        <option value="{{id}}">{{nome}}</option>
+      {{/each}}
+  </select>
+
+<br><br>
+  <label>Sistema Planetário:</label>
+  <select name="Sist_planetario_id">
+      {{#each sistemas}}
+        <option value="{{id}}">{{nome}}</option>
+      {{/each}}
+  </select>
+
+<br><br>
+<button type="submit">Cadastrar</button>
+
+<br>
+<br><a href="/Estrela" style="color: white;">Gerenciar estrelas</a>
+</fieldset>
+
+
+</form>

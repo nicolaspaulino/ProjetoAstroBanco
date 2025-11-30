@@ -1,0 +1,30 @@
+<table border="1" cellpadding="8" width="60%">
+  <thead>
+    <tr>
+      <th>Nome</th>
+      <th>Tamanho</th>
+      <th>Idade</th>
+      <th>Massa</th>
+      <th>P. de translação</th>
+      <th>Categoria</th>
+      <th>Tipo</th>
+    </tr>
+  </thead>
+  <tbody>
+    {{#each Lua}}
+      <tr>
+        <td>{{this.nome}}</td>
+        <td>{{this.tamanho}}</td>
+        <td>{{this.idade}}</td>
+        <td>{{this.massa}}</td>
+        <td>{{this.p_orbital}}</td>
+         <td>{{this.Tipo.categoria}}</td>
+        <td>{{this.Tipo.nome}}</td>
+        <td>
+          <a href="/Lua/editar/{{this.id}}">Editar</a> |
+          <a href="/Lua/excluir/{{this.id}}">Excluir</a>
+        </td>
+      </tr>
+    {{/each}}
+  </tbody>
+</table>

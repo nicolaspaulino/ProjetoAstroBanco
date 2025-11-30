@@ -1,0 +1,62 @@
+<form method="get" action="/">
+
+  <label>Categoria:</label>
+  <select name="categoria" id="categoriaSelect" onchange="this.form.submit()">
+    <option value="" disabled {{#unless categoria}}selected{{/unless}}>Selecione...</option>
+    <option value="estrela" {{#if (eq categoria 'estrela')}}selected{{/if}}>Estrela</option>
+    <option value="planeta" {{#if (eq categoria 'planeta')}}selected{{/if}}>Planeta</option>
+    <option value="galaxia" {{#if (eq categoria 'galaxia')}}selected{{/if}}>Galáxia</option>
+    <option value="satelite" {{#if (eq categoria 'satelite')}}selected{{/if}}>Satélite</option>
+    <option value="sistemaPlanetario" {{#if (eq categoria 'sistemaPlanetario')}}selected{{/if}}>Sistema Planetario</option>
+  </select>
+
+  {{#if tipos}}
+    <label>Tipo:</label>
+    <select name="Tipo_Id" onchange="this.form.submit()">
+     <option value="" {{#unless ../Tipo_Id}}selected{{/unless}}>Todos</option>
+      {{#each tipos}}
+        <option value="{{id}}" {{#if (eq ../Tipo_Id id)}}selected{{/if}}>
+            {{nome}}
+        </option>
+      {{/each}}
+    </select>
+
+    <input
+    type="text"
+    name="search"
+    placeholder="Buscar por nome..."
+    value="{{search}}"
+  />
+   <button type="submit">Buscar</button>
+  {{/if}}
+
+  
+
+ 
+</form>
+
+
+<div class="table-container">
+  {{#if resultados.length}}
+  <table border="1">
+    <tr>
+      <th>ID</th>
+      <th>Nome</th>
+      <th>Categoria</th>
+      <th>Tipo</th>
+    </tr>
+
+    {{#each resultados}}
+    <tr>
+      <td>{{this.id}}</td>
+      <td>{{this.nome}}</td>
+      <td>{{#if this.categoria}}{{this.categoria}}{{else}}{{../categoria}}{{/if}}</td>
+      <td>{{this.Tipo.nome}}</td>
+    </tr>
+    {{/each}}
+  </table>
+
+  {{else}}
+    <p>Nenhum resultado encontrado.</p>
+  {{/if}}
+</div>

@@ -1,0 +1,44 @@
+<h1>Editar Planeta:</h1>
+
+<form action="/Planeta/editar/{{planeta.id}}" method="POST">
+<fieldset>
+  <label>Nome:</label>
+  <input type="text" name="nome" value="{{planeta.nome}}" required><br>
+
+  <label>Tamanho:</label>
+  <input type="text" name="tamanho" value="{{planeta.tamanho}}"><br>
+
+  <label>Idade:</label>
+  <input type="text" name="idade" value="{{planeta.idade}}"><br>
+
+  <label>Massa:</label>
+  <input type="text" name="massa" value="{{planeta.massa}}"><br>
+
+  <label>Perido rotação:</label>
+  <input type="text" name="p_rotacao" value="{{planeta.p_rotacao}}"><br>
+
+  <label>Perido orbital:</label>
+  <input type="text" name="p_orbital" value="{{planeta.p_orbital}}"><br>
+
+  <label>Tipo:</label>
+  <select name="Tipo_id">
+      {{#each tipos}}
+      <option value="{{id}}" {{#if (eq ../planeta.Tipo_id id)}}selected{{/if}}>
+          {{nome}}
+      </option>
+      {{/each}}
+  </select><br>
+
+  <label>Sistema Planetário:</label>
+  <select name="Sist_planetario_id">
+      <option value="">Nenhum</option>
+      {{#each sistemas}}
+      <option value="{{id}}" {{#if (eq ../planeta.Sist_planetario_id id)}}selected{{/if}}>
+          {{nome}}
+      </option>
+      {{/each}}
+  </select><br>
+
+  <button type="submit">Salvar alterações</button>
+</fieldset>
+</form>

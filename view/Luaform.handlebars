@@ -1,0 +1,48 @@
+<form action="/Lua/add" method="post">
+
+<fieldset> <legend>Satelite:</legend>
+
+<label for="nome">nome:</label>
+<input type="text" name="nome" placeholder="Insira o nome: ">
+
+<br><br>
+<label for="tamanho">tamanho(km):</label>
+<input type="text" name="tamanho" placeholder="Insira o tamanho: ">
+
+<br><br>
+<label for="idade">idade(anos):</label>
+<input type="text" name="idade" placeholder="Insira a idade: ">
+
+<br><br>
+<label for="massa">massa(kg):</label>
+<input type="text" name="massa" placeholder="Insira a massa: ">
+
+<br><br>
+<label for="p_orbital">periodo orbital(dias):</label>
+<input type="text" name="p_orbital" placeholder="Insira o periodo orbital: ">
+
+<br><br>
+<label for="Tipo_id">Tipo:</label>
+<select name="Tipo_id">
+      {{#each tipos}}
+        <option value="{{id}}">{{nome}}</option>
+      {{/each}}
+  </select>
+
+<br><br>
+  <label for="Planeta_id">Planeta:</label>
+  <select name="Planeta_id">
+      {{#each planetas}}
+        <option value="{{id}}">{{nome}}</option>
+      {{/each}}
+  </select>
+
+<br><br>
+<button type="submit">Cadastrar</button>
+
+<br>
+<br><a href="/Lua" style="color: white;">Gerenciar satelites</a>
+</fieldset>
+
+
+</form>

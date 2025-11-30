@@ -1,0 +1,148 @@
+body{
+  background-color:rgb(4, 28, 60);
+  color: white;
+  margin: 0;
+  flex-direction: column;
+  align-items: center;
+}
+form{
+  display: flex;
+  text-align: center;
+  justify-content: center;
+  padding: 2%;
+  gap: 2px;
+}
+#BlocoInicio {
+    background-color: black;
+    text-align: center;
+    
+}
+.Icone{
+    width: 20%;
+}
+
+header {
+    background-color: #071072;
+    color: rgb(255, 255, 255);
+  }
+  
+  .navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    position: relative;
+  }
+  
+  .logo {
+    font-size: 20px;
+    font-weight: bold;
+  }
+  
+  .nav-links {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+    margin: 0;
+  }
+  
+  .nav-links li a {
+    color: white;
+    text-decoration: none;
+    transition: 0.3s;
+  }
+  
+  .nav-links li a:hover {
+    color: #00bfff;
+  }
+  
+  .menu-icon {
+    display: block;
+    font-size: 28px;
+    color: white;
+    cursor: pointer;
+    user-select: none;
+    z-index: 1000;
+  }
+
+  @media (max-width: 768px) {
+    .menu-icon {
+      display: block; 
+    }
+  
+    .nav-links {
+      display: none;
+      flex-direction: column;
+      position: absolute;
+      top: 60px;
+      left: 0;
+      width: 100%;
+      background-color: #222;
+      border-top: 1px solid #333;
+    }
+  
+    .nav-links.show {
+      display: flex;
+    }
+  
+    .nav-links li {
+      text-align: center;
+      padding: 10px 0;
+    }
+  }
+
+/* botão + */
+.menu-icon {
+  display: block;
+  font-size: 28px;
+  color: white;
+  cursor: pointer;
+  user-select: none;
+  z-index: 1001;
+}
+
+.side-menu {
+  position: fixed;
+  top: 0;
+  right: -250px; 
+  width: 250px;
+  height: 100vh;
+  background-color: #040a50;
+  display: flex;
+  flex-direction: column;
+  padding-top: 80px;
+  transition: right 0.3s ease;
+  z-index: 1000;
+}
+
+.side-menu a {
+  color: white;
+  text-decoration: none;
+  padding: 15px 25px;
+  transition: background 0.3s;
+}
+
+.side-menu a:hover {
+  background-color: #222;
+}
+
+.side-menu.open {
+  right: 0;
+}
+
+.table-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+table {
+  margin-top: 30px;
+  border-collapse: collapse;
+  width: auto;
+}
+
+
+
+  

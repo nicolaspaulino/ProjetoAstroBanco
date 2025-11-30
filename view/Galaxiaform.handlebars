@@ -1,0 +1,38 @@
+<form action="/Galaxia/add" method="post">
+
+<fieldset> <legend>Galaxia:</legend>
+
+<label for="nome">Nome:</label>
+<input type="text" name="nome" placeholder="Insira o nome: ">
+<br>
+<br>
+<label for="idade">idade(anos):</label>
+<input type="text" name="idade" placeholder="Insira a idade: ">
+<br>
+<br>
+<label for="localizacao">localização:</label>
+<input type="text" name="localizacao" placeholder="Insira a localização: ">
+<br>
+<br>
+<label for="raio">raio(anos-luz):</label>
+<input type="text" name="raio"  placeholder="Insira o raio:">
+<br>
+<br>
+
+
+<label for="Tipo_id">Tipo:</label>
+<select name="Tipo_id">
+      {{#each tipos}}
+        <option value="{{id}}">{{nome}}</option>
+      {{/each}}
+  </select>
+
+<br><br>
+<button type="submit">Cadastrar</button>
+
+<br>
+<br><a href="/Galaxia" style="color: white;">Gerenciar galaxias</a>
+</fieldset>
+
+
+</form>

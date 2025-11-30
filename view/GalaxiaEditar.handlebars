@@ -1,0 +1,28 @@
+<h1>Editar Galaxia:</h1>
+
+<form action="/Galaxia/editar/{{galaxia.id}}" method="POST">
+<fieldset>
+  <label>Nome:</label>
+  <input type="text" name="nome" value="{{galaxia.nome}}" required><br>
+
+  <label>Raio:</label>
+  <input type="text" name="tamanho" value="{{galaxia.raio}}"><br>
+
+  <label>Idade:</label>
+  <input type="text" name="idade" value="{{galaxia.idade}}"><br>
+
+  <label>localizacao:</label>
+  <input type="text" name="localizacao" value="{{galaxia.localizacao}}"><br>
+
+  <label>Tipo:</label>
+  <select name="Tipo_id">
+      {{#each tipos}}
+      <option value="{{id}}" {{#if (eq ../galaxia.Tipo_id id)}}selected{{/if}}>
+          {{nome}}
+      </option>
+      {{/each}}
+  </select><br>
+
+  <button type="submit">Salvar alterações</button>
+</fieldset>
+</form>

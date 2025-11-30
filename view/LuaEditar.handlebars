@@ -1,0 +1,41 @@
+<h1>Editar Satelite:</h1>
+
+<form action="/Lua/editar/{{lua.id}}" method="POST">
+<fieldset>
+  <label>Nome:</label>
+  <input type="text" name="nome" value="{{lua.nome}}" required><br>
+
+  <label>Tamanho:</label>
+  <input type="text" name="tamanho" value="{{lua.tamanho}}"><br>
+
+  <label>Idade:</label>
+  <input type="text" name="idade" value="{{lua.idade}}"><br>
+
+  <label>Massa:</label>
+  <input type="text" name="massa" value="{{lua.massa}}"><br>
+
+  <label>Perido orbital:</label>
+  <input type="text" name="p_orbital" value="{{lua.p_orbital}}"><br>
+
+  <label>Tipo:</label>
+  <select name="Tipo_id">
+      {{#each tipos}}
+      <option value="{{id}}" {{#if (eq ../lua.Tipo_id id)}}selected{{/if}}>
+          {{nome}}
+      </option>
+      {{/each}}
+  </select><br>
+
+  <label>Planeta:</label>
+  <select name="Planeta_id">
+      <option value="">Nenhum</option>
+      {{#each planeta}}
+      <option value="{{id}}" {{#if (eq ../lua.Planeta_id id)}}selected{{/if}}>
+          {{nome}}
+      </option>
+      {{/each}}
+  </select><br>
+
+  <button type="submit">Salvar alterações</button>
+</fieldset>
+</form>

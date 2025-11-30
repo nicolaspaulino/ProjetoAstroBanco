@@ -1,0 +1,53 @@
+<form action="/Planeta/add" method="post">
+
+<fieldset> <legend>Planeta:</legend>
+
+<label for="nome">nome:</label>
+<input type="text" name="nome" placeholder="Insira o nome: ">
+
+<br><br>
+<label for="tamanho">tamanho(km):</label>
+<input type="text" name="tamanho" placeholder="Insira o tamanho: ">
+
+<br><br>
+<label for="idade">idade(anos):</label>
+<input type="text" name="idade" placeholder="Insira a idade: ">
+
+<br><br>
+<label for="massa">massa(kg):</label>
+<input type="text" name="massa" placeholder="Insira a massa: ">
+
+<br><br>
+<label for="p_rotacao">Periodo de rotação(horas):</label>
+<input type="text" name="p_rotacao"  placeholder="Insira o periodo rotacional:">
+
+<br><br>
+<label for="p_orbital">Periodo de translação(dias):</label>
+<input type="text" name="p_orbital" placeholder="Insira o periodo orbital: ">
+
+<br><br>
+<label for="Tipo_id">Tipo:</label>
+<select name="Tipo_id">
+      {{#each tipos}}
+        <option value="{{id}}">{{nome}}</option>
+      {{/each}}
+  </select>
+
+<br><br>
+  <label>Sistema Planetário:</label>
+  <select name="Sist_planetario_id">
+      {{#each sistemas}}
+        <option value="{{id}}">{{nome}}</option>
+      {{/each}}
+        <option value="null">Errante</option>
+  </select>
+
+<br><br>
+<button type="submit">Cadastrar</button>
+
+<br>
+<br><a href="/Planeta" style="color: white;">Gerenciar planetas</a>
+</fieldset>
+
+
+</form>

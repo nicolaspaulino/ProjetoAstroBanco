@@ -1,0 +1,44 @@
+<h1>Editar Estrela:</h1>
+
+<form action="/Estrela/editar/{{estrela.id}}" method="POST">
+<fieldset>
+  <label>Nome:</label>
+  <input type="text" name="nome" value="{{estrela.nome}}" required><br>
+
+  <label>Tamanho:</label>
+  <input type="text" name="tamanho" value="{{estrela.tamanho}}"><br>
+
+  <label>Idade:</label>
+  <input type="text" name="idade" value="{{estrela.idade}}"><br>
+
+  <label>Massa:</label>
+  <input type="text" name="massa" value="{{estrela.massa}}"><br>
+
+  <label>Temperatura:</label>
+  <input type="text" name="temperatura" value="{{estrela.temperatura}}"><br>
+
+  <label>Luminosidade:</label>
+  <input type="text" name="luminosidade" value="{{estrela.luminosidade}}"><br>
+
+  <label>Tipo:</label>
+  <select name="Tipo_id">
+      {{#each tipos}}
+      <option value="{{id}}" {{#if (eq ../estrela.Tipo_id id)}}selected{{/if}}>
+          {{nome}}
+      </option>
+      {{/each}}
+  </select><br>
+
+  <label>Sistema Planetário:</label>
+  <select name="Sist_planetario_id">
+      <option value="">Nenhum</option>
+      {{#each sistemas}}
+      <option value="{{id}}" {{#if (eq ../estrela.Sist_planetario_id id)}}selected{{/if}}>
+          {{nome}}
+      </option>
+      {{/each}}
+  </select><br>
+
+  <button type="submit">Salvar alterações</button>
+</fieldset>
+</form>

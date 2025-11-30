@@ -1,0 +1,28 @@
+<table border="1" cellpadding="8" width="60%">
+  <thead>
+    <tr>
+      <th>Nome</th>
+      <th>Raio</th>
+      <th>Idade</th>
+      <th>Localizacao</th>
+      <th>Categoria</th>
+      <th>Tipo</th>
+    </tr>
+  </thead>
+  <tbody>
+    {{#each Galaxia}}
+      <tr>
+        <td>{{this.nome}}</td>
+        <td>{{this.raio}}</td>
+        <td>{{this.idade}}</td>
+        <td>{{this.localizacao}}</td>
+         <td>{{this.Tipo.categoria}}</td>
+        <td>{{this.Tipo.nome}}</td>
+        <td>
+          <a href="/Galaxia/editar/{{this.id}}">Editar</a> |
+          <a href="/Galaxia/excluir/{{this.id}}">Excluir</a>
+        </td>
+      </tr>
+    {{/each}}
+  </tbody>
+</table>

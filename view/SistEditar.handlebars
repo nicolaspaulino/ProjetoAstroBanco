@@ -1,0 +1,34 @@
+<h1>Editar Sistema:</h1>
+
+<form action="/Sist/editar/{{sistema.id}}" method="POST">
+<fieldset>
+  <label>Nome:</label>
+  <input type="text" name="nome" value="{{sistema.nome}}" required><br>
+
+  <label>Raio:</label>
+  <input type="text" name="tamanho" value="{{sistema.raio}}"><br>
+
+  <label>Idade:</label>
+  <input type="text" name="idade" value="{{sistema.idade}}"><br>
+
+  <label>Tipo:</label>
+  <select name="Tipo_id">
+      {{#each tipos}}
+      <option value="{{id}}" {{#if (eq ../sistema.Tipo_id id)}}selected{{/if}}>
+          {{nome}}
+      </option>
+      {{/each}}
+  </select><br>
+
+    <label>Galaxia:</label>
+    <select name="Galaxia_id">
+        {{#each galaxias}}
+        <option value="{{id}}" {{#if (eq ../sistema.Galaxia_id id)}}selected{{/if}}>
+            {{nome}}
+        </option>
+        {{/each}}
+    </select><br>
+
+  <button type="submit">Salvar alterações</button>
+</fieldset>
+</form>
